@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06110e">
+<title>FALCONS ULTIMATE PACK</title>
+<style>
+:root{--bg:#050908;--panel:#0c1713;--green:#00e59a;--muted:#9aaca5;--white:#f4fff9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#123b2c 0%,#07110d 38%,#030605 78%);color:var(--white);font-family:Arial,Tahoma,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.wrap{max-width:1080px;margin:auto;padding:24px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:900;letter-spacing:2px;color:var(--green);font-size:13px}
+.nav{display:flex;gap:8px}.ghost{background:#12231c;border:1px solid #28513f;color:#dffff0;padding:10px 14px;border-radius:12px}
+.hero{text-align:center;padding:60px 10px 28px}
+.kicker{color:var(--green);letter-spacing:5px;font-size:11px;font-weight:bold}
+h1{font-size:clamp(34px,7vw,66px);line-height:1;margin:14px 0 12px;font-weight:1000;letter-spacing:1px}
+.sub{color:#b7c9c1;margin:0 0 26px}
+.pack-area{display:flex;justify-content:center;perspective:1000px;margin:25px auto 28px}
+.pack{width:220px;height:300px;border:1px solid #3affb1;border-radius:20px;position:relative;overflow:hidden;background:linear-gradient(145deg,#173d2c,#06110d 52%,#0d281e);box-shadow:0 0 28px #00e59a33, inset 0 0 30px #00e59a20;display:grid;place-items:center;transition:.3s}
+.pack:before,.pack:after{content:"";position:absolute;width:280px;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);transform:rotate(-48deg);box-shadow:0 0 16px var(--green)}
+.pack:before{top:65px}.pack:after{bottom:65px}
+.pack-logo{font-size:58px;filter:drop-shadow(0 0 18px #00e59a99);z-index:1}
+.pack-name{position:absolute;bottom:24px;text-align:center;font-weight:900;letter-spacing:2px;font-size:15px}
+.pack.opening{animation:shake .55s infinite}
+@keyframes shake{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-2deg) scale(1.02)}75%{transform:rotate(2deg) scale(1.02)}}
+.primary{background:linear-gradient(100deg,#00bd7c,#00f0a2);color:#03130d;font-weight:900;padding:15px 28px;border-radius:13px;box-shadow:0 8px 28px #00e59a30}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.hint{font-size:12px;color:var(--muted);margin-top:13px}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:28px 0}
+.stat{background:#0b1712;border:1px solid #1d3b2d;border-radius:12px;padding:12px 18px;color:#cce5d9;font-size:13px}
+.stat b{color:var(--green);font-size:17px;margin-left:6px}
+.result{display:none;max-width:360px;margin:28px auto 0;text-align:center;animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(25px) scale(.94)}to{opacity:1;transform:none}}
+.card{position:relative;border-radius:20px;padding:10px;background:linear-gradient(145deg,#1d4a36,#08120e);border:2px solid var(--green);box-shadow:0 0 35px #00e59a35}
+.card img{width:100%;height:300px;object-fit:cover;border-radius:13px;background:#14251d}
+.card .no-photo{height:300px;display:grid;place-items:center;font-size:85px;background:linear-gradient(135deg,#1a392a,#07100c);border-radius:13px}
+.card .type{font-size:11px;letter-spacing:4px;color:var(--green);font-weight:bold;margin-top:12px}
+.card h2{margin:8px 0 15px;font-size:25px}
+.card.president{border-color:#f6cf64;background:linear-gradient(145deg,#76551a,#1c1608);box-shadow:0 0 55px #f6cf6466}
+.card.president .type{color:#ffe08a}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.section{margin:54px 0 0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.section h2{font-size:21px;margin:0}.section p{color:var(--muted);font-size:12px}
+.collection{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.mini{background:#0b1712;border:1px solid #1d3b2d;border-radius:14px;padding:9px;text-align:center}
+.mini img,.mini .mini-photo{width:100%;height:135px;object-fit:cover;border-radius:9px;background:#14251d}
+.mini .mini-photo{display:grid;place-items:center;font-size:42px}
+.mini strong{display:block;margin:9px 0 4px;font-size:13px}
+.mini small{color:var(--green);font-size:10px;letter-spacing:2px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px;border:1px dashed #294536;border-radius:14px}
+details.admin{margin-top:48px;background:#09140f;border:1px solid #1d3b2d;border-radius:16px;padding:16px}
+details summary{cursor:pointer;color:#c5d8cf;font-weight:bold}
+.admin-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:16px}
+.admin-form input,.admin-form select{width:100%;padding:12px;border-radius:10px;border:1px solid #294536;background:#07100c;color:white}
+.admin-form button{grid-column:1/-1}
+.admin-note{color:#f2c879;font-size:12px;line-height:1.7}
+footer{text-align:center;color:#60766c;font-size:11px;margin-top:45px}
+@media(max-width:560px){.hero{padding-top:44px}.pack{width:190px;height:260px}.pack-logo{font-size:48px}.card img,.card .no-photo{height:260px}.nav .ghost{padding:9px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">🦅 FALCONS ESPORTS</div>
+  <div class="nav"><button class="ghost" onclick="document.getElementById('collectionSection').scrollIntoView({behavior:'smooth'})">مجموعتي</button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="kicker">THE ULTIMATE DROP</div>
+  <h1>FALCONS<br>ULTIMATE PACK</h1>
+  <p class="sub">مين ينتظرك داخل البكج؟</p>
+  <div class="pack-area"><div class="pack" id="pack"><div class="pack-logo">🦅</div><div class="pack-name">FALCONS PACK</div></div></div>
+  <button class="primary" id="openBtn" onclick="openPack()">OPEN PACK</button>
+  <div class="hint">افتح البكج واكتشف بطاقتك</div>
+  <div class="stats">
+    <div class="stat"><b>1%</b> ICON</div>
+    <div class="stat"><b>65%</b> ELITE</div>
+    <div class="stat"><b>34%</b> SPECIAL</div>
+  </div>
+  <div class="result" id="result">
+    <div class="card" id="resultCard"><div id="resultPhoto"></div><div class="type" id="resultType"></div><h2 id="resultName"></h2></div>
+    <div class="actions">
+      <button class="primary" onclick="openPack()">OPEN ANOTHER PACK</button>
+      <button class="ghost" onclick="shareCard()">مشاركة البطاقة</button>
+    </div>
+  </div>
+</section>
+<section class="section" id="collectionSection">
+  <div class="section-head"><div><h2>MY COLLECTION</h2><p>البطاقات التي حصلت عليها على هذا الجهاز</p></div><div class="stat"><b id="count">0</b> بطاقة</div></div>
+  <div class="collection" id="collection"><div class="empty">لسه ما فتحت أي بكج… خلنا نبدأ! 🦅</div></div>
+</section>
+<details class="admin">
+  <summary>إضافة شخصيات للتجربة (لوحة محلية)</summary>
+  <p class="admin-note">هذه نسخة أولية مجانية. الإضافات والصور هنا تُحفظ على جهازك/متصفحك فقط، وليست مشتركة مع كل الزوار. لا تضعي بيانات سرية في هذه اللوحة. نقدر لاحقًا نربط قاعدة بيانات مجانية لتظهر الشخصيات للجميع.</p>
+  <div class="admin-form">
+    <input id="charName" placeholder="اسم الشخصية">
+    <select id="charType"><option value="member">عضو / صانع محتوى — ELITE</option><option value="player">لاعب — SPECIAL</option><option value="president">الرئيس — ICON</option></select>
+    <input id="charPhoto" type="file" accept="image/*">
+    <button class="primary" onclick="addCharacter()">إضافة الشخصية</button>
+  </div>
+  <div class="hint" id="adminMessage"></div>
+</details>
+</main>
+<footer>UNOFFICIAL FAN-MADE PROJECT · NOT AFFILIATED WITH FALCONS ESPORTS</footer>
+</div>
+<script>
+const defaults = [
+  // أضيفي أسماء وصور الشخصيات هنا أو من لوحة الإضافة أعلاه.
+  // مثال: {name:"اسم اللاعب", type:"player", photo:"رابط_الصورة"}
+];
+let characters = JSON.parse(localStorage.getItem("falconsCharacters") || "null") || defaults;
+let collection = JSON.parse(localStorage.getItem("falconsCollection") || "[]");
+let lastCharacter = null;
+let photoData = "";
+const rarity = {president:"ICON", member:"ELITE", player:"SPECIAL"};
+const weights = {president:1, member:65, player:34};
+const $ = id => document.getElementById(id);
+
+function save(){localStorage.setItem("falconsCharacters",JSON.stringify(characters));localStorage.setItem("falconsCollection",JSON.stringify(collection))}
+function renderCollection(){
+  $("count").textContent=collection.length;
+  const root=$("collection");
+  if(!collection.length){root.innerHTML='<div class="empty">لسه ما فتحت أي بكج… خلنا نبدأ! 🦅</div>';return}
+  root.innerHTML=collection.slice().reverse().map(c=>`<div class="mini">${c.photo?`<img src="${c.photo}" alt="">`:'<div class="mini-photo">🦅</div>'}<strong>${escapeHTML(c.name)}</strong><small>${rarity[c.type]}</small></div>`).join("");
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function chooseCharacter(){
+  const available=Object.keys(weights).filter(t=>characters.some(c=>c.type===t));
+  if(!available.length)return null;
+  const total=available.reduce((n,t)=>n+weights[t],0);
+  let roll=Math.random()*total, chosen=available[0];
+  for(const t of available){roll-=weights[t];if(roll<0){chosen=t;break}}
+  const pool=characters.filter(c=>c.type===chosen);
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function openPack(){
+  const active=characters.filter(c=>c.name.trim());
+  if(!active.length){alert("أضيفي الشخصيات أولًا من لوحة الإضافة بالأسفل، ثم افتحي البكج 💚");$("admin").open=true;return}
+  const btn=$("openBtn");btn.disabled=true;
+  $("result").style.display="none";$("pack").classList.add("opening");
+  setTimeout(()=>{
+    $("pack").classList.remove("opening");
+    const c=chooseCharacter();
+    if(!c){alert("أضيفي شخصية واحدة على الأقل.");btn.disabled=false;return}
+    lastCharacter=c;
+    $("resultCard").className="card"+(c.type==="president"?" president":"");
+    $("resultPhoto").innerHTML=c.photo?`<img src="${c.photo}" alt="${escapeHTML(c.name)}">`:'<div class="no-photo">🦅</div>';
+    $("resultType").textContent=rarity[c.type];
+    $("resultName").textContent=c.name;
+    $("result").style.display="block";
+    if(!collection.some(x=>x.name===c.name&&x.type===c.type)){collection.push(c);save();renderCollection()}
+    btn.disabled=false;
+    $("result").scrollIntoView({behavior:"smooth",block:"center"});
+  },1100);
+}
+function shareCard(){
+  if(!lastCharacter)return;
+  const text=`حصلت على ${lastCharacter.name} في FALCONS ULTIMATE PACK! رتبة ${rarity[lastCharacter.type]} 🦅`;
+  if(navigator.share)navigator.share({title:"FALCONS ULTIMATE PACK",text}).catch(()=>{});
+  else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert("تم نسخ البطاقة!"));
+  else alert(text);
+}
+$("charPhoto").addEventListener("change",e=>{
+  const file=e.target.files[0];if(!file){photoData="";return}
+  const reader=new FileReader();reader.onload=()=>{photoData=reader.result};reader.readAsDataURL(file);
+});
+function addCharacter(){
+  const name=$("charName").value.trim(),type=$("charType").value;
+  if(!name){$("adminMessage").textContent="اكتبي اسم الشخصية أولًا.";return}
+  characters.push({name,type,photo:photoData});
+  save();$("charName").value="";$("charPhoto").value="";photoData="";
+  $("adminMessage").textContent="انضافت الشخصية على هذا الجهاز 💚";
+}
+renderCollection();
+</script>
+</body>
+</html>
